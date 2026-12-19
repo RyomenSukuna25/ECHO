@@ -1,0 +1,39 @@
+name: ECHO CI and Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: echo-pages
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/icons.py
+      - run: node --check app.js && node --check engine-worker.js && node --check sw.js
+      - run: pip install playwright==1.51.0 && python -m playwright install --with-deps chromium
+      - run: python tests/smoke.py
+      - run: mkdir -p dist && cp index.html styles.css app.js engine-worker.js sw.js manifest.webmanifest dist/ && cp -r icons dist/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: echo-pwa
+          path: dist
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+  deploy:
+    needs: verify
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+    steps:
+      - uses: actions/deploy-pages@v4

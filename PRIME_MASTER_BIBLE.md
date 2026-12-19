@@ -1,0 +1,12 @@
+# ECHO — Prime Master Bible
+## Locked decisions
+Name ECHO. First deliver a working PWA, then a Chrome extension. Develop through GitHub. Avoid paid APIs and subscriptions.
+## 0.1.0 — GitHub bootstrap
+Port of the local prototype into a concise static implementation: recording/import, local model worker, editable transcripts, timestamps, local session storage, TXT/SRT/JSON, icon and PWA manifest. GitHub Actions smoke and Pages deployment workflow. UI palette charcoal/lime remains provisional. React/Vite deferred to reduce first-release dependencies.
+## Release gates
+- CI UI/storage/recording simulation pass.
+- Actual English/Hindi/Marathi audio transcription; record speed and errors.
+- HTTPS installation and updates retaining data, fully cached model inference offline.
+- Long recordings, memory, interruption, error recovery.
+- Only after core reliability: live captions, speaker differentiation, intelligence and extension.
+No real audio inference or device installation yet verified. Update this file with each development commit.
