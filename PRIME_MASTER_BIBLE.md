@@ -10,3 +10,6 @@ Port of the local prototype into a concise static implementation: recording/impo
 - Long recordings, memory, interruption, error recovery.
 - Only after core reliability: live captions, speaker differentiation, intelligence and extension.
 No real audio inference or device installation yet verified. Update this file with each development commit.
+
+## 2026-12-20 — CI runner compatibility
+Run 50554109219 passed icon generation and JS syntax checks but Playwright rejected Ubuntu 26.04. Pin both jobs to Ubuntu 24.04; retain all smoke and deployment gates. New CI verification pending.
