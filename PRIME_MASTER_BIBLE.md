@@ -16,3 +16,6 @@ Run 50554109219 passed icon generation and JS syntax checks but Playwright rejec
 
 ## 2026-12-20 — Real speech release gate
 Build 50555683700 passed UI smoke and artifact generation; Pages deployment failed. Add actual English Whisper browser inference against public JFK archival audio from whisper.cpp, measuring WER and cold elapsed time with timestamp assertion. One clip only; multilingual, offline and device gates remain pending. Fixture upstream master is not yet pinned. CI results pending.
+
+## 2026-12-20 — Offline inference regression
+Run 50572077389 passed online English ASR and UI verification; deploy failed. Extend the real speech gate to close the original page, disable network, reopen the cached app and transcribe with a fresh worker. Offline result pending; do not claim offline readiness until CI passes. No runtime dependency changes.

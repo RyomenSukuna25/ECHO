@@ -29,9 +29,12 @@ with tempfile.TemporaryDirectory() as tmp:
     assert 9 < duration < 13
     with sync_playwright() as p:
         browser=p.chromium.launch()
-        page=browser.new_page()
+        context=browser.new_context()
+        page=context.new_page()
+        page.on("dialog",lambda d:d.accept())
         page.on("pageerror",lambda e: print("Browser error:",e,flush=True))
         page.goto(f"http://127.0.0.1:{server.server_port}/")
+        page.wait_for_function("navigator.serviceWorker.controller !== null")
         page.locator("#file").set_input_files(str(fixture))
         page.locator("#language").select_option("english")
         start=time.monotonic()
@@ -42,6 +45,20 @@ with tempfile.TemporaryDirectory() as tmp:
         assert status.startswith("Transcription complete"),status
         error=wer(REFERENCE,page.locator("#text").input_value())
         print(f"English WER={error:.3f}; cold elapsed={elapsed:.1f}s; audio={duration:.1f}s; cold RTF={elapsed/duration:.2f}",flush=True)
+        assert error<=0.35
+        assert page.locator("#segments .segment").count()>0
+        page.close()
+        context.set_offline(True)
+        page=context.new_page()
+        page.goto(f"http://127.0.0.1:{server.server_port}/")
+        page.locator("#file").set_input_files(str(fixture))
+        page.locator("#language").select_option("english")
+        start=time.monotonic()
+        page.locator("#transcribe").click()
+        page.wait_for_function("() => /Transcription complete|Engine error|Engine failed|Audio error/.test(document.querySelector(\'#status\').textContent)",timeout=180000)
+        assert page.locator("#status").inner_text().startswith("Transcription complete"),page.locator("#status").inner_text()
+        error=wer(REFERENCE,page.locator("#text").input_value())
+        print(f"Offline fresh worker WER={error:.3f}; elapsed={time.monotonic()-start:.1f}s",flush=True)
         assert error<=0.35
         assert page.locator("#segments .segment").count()>0
         browser.close()
