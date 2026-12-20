@@ -31,3 +31,6 @@ Run 50639809399 passed dependency installation, syntax, eight Unicode scoring ca
 
 ## 2026-12-20 — Offline soundtrack release gate
 Run 50640018008 passed verification and Pages deployment, including actual MP4 to MP3/WAV conversion and English online/offline inference. Extend media test to close the page, disable networking and reopen the cached app before each offline conversion; independently verify codecs and WAV duration. No runtime changes. New CI pending; direct public HTTPS probe unavailable, physical device and multilingual speech gates still open.
+
+## 2026-12-21 — Real multilingual baseline integration
+Build 50652981426 passed verification and deployment. Add independent CI baseline job using three distinct Hindi and three Marathi human speech utterances from immutable FLEURS validation shards (Google FLEURS, CC BY 4.0, https://huggingface.co/datasets/google/fleurs). Verify shard SHA-256, decode genuine audio to PCM, exercise actual browser Whisper, require nonempty timestamped results and report per-utterance WER and real-time factor. No arbitrary accuracy threshold until measured; this diagnostic job does not block deployment of existing English/audio functionality. No runtime or user data changes. Hinglish fixture, multilingual quality thresholds, mobile and recovery remain open. New CI pending; direct public HTTPS probe unsuccessful.
