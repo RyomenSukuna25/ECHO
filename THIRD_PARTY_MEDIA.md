@@ -1,0 +1,2 @@
+# Media engine
+ECHO builds and serves the upstream FFmpeg.wasm packages @ffmpeg/ffmpeg 0.12.15 and @ffmpeg/core 0.12.10 without modifications. See upstream code, build scripts and licensing: https://github.com/ffmpegwasm/ffmpeg.wasm/releases and https://github.com/FFmpeg/FFmpeg. Runtime packages retain their own licenses (copied when included); FFmpeg core and bundled libraries have separate licensing terms. No audio is sent to these projects.

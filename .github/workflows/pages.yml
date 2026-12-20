@@ -19,14 +19,18 @@ jobs:
         with:
           python-version: '3.12'
       - run: python scripts/icons.py
-      - run: node --check app.js && node --check engine-worker.js && node --check sw.js
+      - run: bash scripts/vendor-media.sh
+      - run: node --check app.js && node --check engine-worker.js && node --check sw.js && node --input-type=module --check < media.js
       - run: pip install playwright==1.51.0 && python -m playwright install --with-deps chromium
       - run: python tests/accuracy.py
       - run: python tests/smoke.py
+      - name: MP4 soundtrack extraction gate
+        timeout-minutes: 10
+        run: python tests/media.py
       - name: Real English speech gate
         timeout-minutes: 12
         run: python tests/asr.py
-      - run: mkdir -p dist && cp index.html styles.css app.js engine-worker.js sw.js manifest.webmanifest dist/ && cp -r icons dist/
+      - run: mkdir -p dist && cp index.html styles.css app.js engine-worker.js sw.js media.js manifest.webmanifest dist/ && cp -r icons vendor dist/
       - uses: actions/upload-artifact@v4
         with:
           name: echo-pwa
