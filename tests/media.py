@@ -16,13 +16,20 @@ with tempfile.TemporaryDirectory() as tmp:
         page.goto(f'http://127.0.0.1:{server.server_port}/')
         page.wait_for_function('navigator.serviceWorker.controller !== null')
         page.locator('#file').set_input_files(str(src))
-        for fmt in ('mp3','wav'):
+        for fmt,offline in (('mp3',False),('wav',False),('mp3',True),('wav',True)):
+            if offline:
+                page.close()
+                context.set_offline(True)
+                page=context.new_page()
+                page.goto(f'http://127.0.0.1:{server.server_port}/')
+                page.wait_for_function('navigator.serviceWorker.controller !== null')
+                page.locator('#file').set_input_files(str(src))
             page.locator('#audioFormat').select_option(fmt)
             page.locator('#extractAudio').click()
             page.wait_for_function("() => /Audio ready|Extraction failed/.test(document.querySelector('#mediaStatus').textContent)",timeout=240000)
             assert page.locator('#mediaStatus').inner_text().startswith('Audio ready'),page.locator('#mediaStatus').inner_text()
             with page.expect_download() as d: page.locator('#downloadAudio').click()
-            output=Path(tmp)/('out.'+fmt)
+            output=Path(tmp)/(('offline-' if offline else 'online-')+fmt)
             d.value.save_as(str(output))
             assert output.stat().st_size>1000
             result=subprocess.check_output(['ffprobe','-v','error','-select_streams','a:0','-show_entries','stream=codec_name','-of','default=nw=1:nk=1',str(output)],text=True).strip()
@@ -30,6 +37,7 @@ with tempfile.TemporaryDirectory() as tmp:
             if fmt=='wav':
                 with wave.open(str(output)) as w:
                     assert 1.9<w.getnframes()/w.getframerate()<2.2
+            print(f'{fmt} offline={offline}: codec and output verified',flush=True)
         browser.close()
 server.shutdown()
-print('Real MP4 soundtrack extraction passed for MP3 and WAV')
+print('Real MP4 soundtrack extraction passed for MP3 and WAV, online and offline fresh pages')

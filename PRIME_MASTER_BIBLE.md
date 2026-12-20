@@ -28,3 +28,6 @@ Owner rejected the initial UI and requested soundtrack extraction from downloade
 
 ## 2026-12-20 — Media CI prerequisite
 Run 50639809399 passed dependency installation, syntax, eight Unicode scoring cases and UI/storage/offline shell smoke. Media test failed before browser extraction because Ubuntu runner lacked native ffmpeg. Install ffmpeg and ffprobe explicitly for fixture generation and independent output verification; keep actual conversion gate unchanged. Previous deployment retry 50639090220 succeeded. New media/ASR gates pending. No app runtime changes or physical device claims.
+
+## 2026-12-20 — Offline soundtrack release gate
+Run 50640018008 passed verification and Pages deployment, including actual MP4 to MP3/WAV conversion and English online/offline inference. Extend media test to close the page, disable networking and reopen the cached app before each offline conversion; independently verify codecs and WAV duration. No runtime changes. New CI pending; direct public HTTPS probe unavailable, physical device and multilingual speech gates still open.
