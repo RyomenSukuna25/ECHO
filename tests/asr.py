@@ -6,18 +6,7 @@ from threading import Thread
 from playwright.sync_api import sync_playwright
 
 REFERENCE = "and so my fellow americans ask not what your country can do for you ask what you can do for your country"
-def wer(reference, hypothesis):
-    a,b = [re.findall(r"[a-z0-9]+", s.lower()) for s in (reference,hypothesis)]
-    row = list(range(len(b)+1))
-    for i,x in enumerate(a,1):
-        nxt=[i]
-        for j,y in enumerate(b,1):
-            nxt.append(min(nxt[-1]+1,row[j]+1,row[j-1]+(x!=y)))
-        row=nxt
-    return row[-1]/len(a)
-
-assert wer("one two","one two")==0
-assert wer("one two","one three")==0.5
+from accuracy import wer
 server=ThreadingHTTPServer(("127.0.0.1",0),SimpleHTTPRequestHandler)
 Thread(target=server.serve_forever,daemon=True).start()
 with tempfile.TemporaryDirectory() as tmp:

@@ -19,3 +19,6 @@ Build 50555683700 passed UI smoke and artifact generation; Pages deployment fail
 
 ## 2026-12-20 — Offline inference regression
 Run 50572077389 passed online English ASR and UI verification; deploy failed. Extend the real speech gate to close the original page, disable network, reopen the cached app and transcribe with a fresh worker. Offline result pending; do not claim offline readiness until CI passes. No runtime dependency changes.
+
+## 2026-12-20 — Unicode accuracy gate
+Build 50587600770 verification passed, deployment failed. Replace Latin-only scoring with NFC-normalized Unicode letter/mark/number tokenization and reject empty references. Eight local Python cases passed (English, Hindi, Marathi, code-switching, combining marks, empty hypothesis/reference). CI will run the same assertions before speech inference. This fixes scoring, not multilingual ASR itself. Fixture pinning, real multilingual recordings, Pages activation and physical-device tests still pending. No runtime changes.

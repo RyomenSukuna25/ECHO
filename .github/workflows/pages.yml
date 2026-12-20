@@ -21,6 +21,7 @@ jobs:
       - run: python scripts/icons.py
       - run: node --check app.js && node --check engine-worker.js && node --check sw.js
       - run: pip install playwright==1.51.0 && python -m playwright install --with-deps chromium
+      - run: python tests/accuracy.py
       - run: python tests/smoke.py
       - name: Real English speech gate
         timeout-minutes: 12
