@@ -13,3 +13,6 @@ No real audio inference or device installation yet verified. Update this file wi
 
 ## 2026-12-20 — CI runner compatibility
 Run 50554109219 passed icon generation and JS syntax checks but Playwright rejected Ubuntu 26.04. Pin both jobs to Ubuntu 24.04; retain all smoke and deployment gates. New CI verification pending.
+
+## 2026-12-20 — Real speech release gate
+Build 50555683700 passed UI smoke and artifact generation; Pages deployment failed. Add actual English Whisper browser inference against public JFK archival audio from whisper.cpp, measuring WER and cold elapsed time with timestamp assertion. One clip only; multilingual, offline and device gates remain pending. Fixture upstream master is not yet pinned. CI results pending.
