@@ -58,3 +58,6 @@ Build 50885453190: native candidate and verify passed; WASM failed before any re
 
 ## 2026-12-22 — Controlled WASM runtime upgrade
 Build 50895386811: verify and native Indic passed, WASM initialization still throws 413115952 despite readable model and correct NeMo configuration. Whisper gate failed; deploy skipped. Test published sherpa-onnx WASM 2.0.4 (https://www.npmjs.com/package/sherpa-onnx) instead of 1.12.26 in diagnostic job only. Keep model revision, fixtures, decoding config and thresholds unchanged; log exception and runtime version. Node WASM success would not prove browser compatibility. No production or user-data changes. CI pending.
+
+## 2026-12-22 — WASM initialization passed; repair fixture input
+Build 17 (50906740020) on bba94c96: Sherpa 2.0.4 initializes Hindi IndicConformer successfully, reads model metadata; fails at OfflineStream.acceptWaveform because samples is undefined after readWave. Replace wrapper WAV loading in Node benchmark with strict RIFF PCM16 mono 16 kHz parser and Float32 normalization; log sample count. Keep model, runtime, fixtures and accuracy thresholds unchanged. Upstream WASM example confirms object {sampleRate,samples}. Native Indic and verify passed; Whisper baseline failed; deployment skipped. New test pending; browser integration still not verified.
