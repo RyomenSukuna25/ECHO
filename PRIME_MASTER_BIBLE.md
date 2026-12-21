@@ -52,3 +52,6 @@ Run 50837950415 verify passed, multilingual baseline failed, deploy skipped. Ind
 
 ## 2026-12-22 — WASM compatibility diagnostic
 Build 50850620078: native Indic candidate passed; browser Whisper gate failed; verify passed and deployment skipped. Add independent Node WebAssembly benchmark using pinned sherpa-onnx 1.12.26 and its upstream NeMo CTC example API (nodejs-examples/test-offline-nemo-ctc.js at v1.12.26). Reuse identical pinned models, fixtures and thresholds; log WER and RTF, release stream/recognizer resources. This isolates WASM kernel/model compatibility before browser integration; Node success is not browser, mobile or offline proof. No production changes or gate relaxation. CI pending.
+
+## 2026-12-22 — WASM initialization diagnostics
+Build 50885453190: native candidate and verify passed; WASM failed before any result with numeric C++ exception 413115952, Whisper gate failed and deployment skipped. Explicitly configure 16 kHz/80-bin features and greedy decoding, enable recognizer debug, check readable files and log initialization stages. Use object waveform argument; suppress only oversized generated JS lines in diagnostic output. No threshold or production changes. This is a diagnostic trial, not a proven fix; CI must establish compatibility.

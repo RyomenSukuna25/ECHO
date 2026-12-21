@@ -26,7 +26,9 @@ def main():
             download(config.split("_")[0] + "/model.int8.onnx", model)
             clips = list(fixtures(root, config, revision, digest))
             proc = subprocess.run(["node", "tests/indic_wasm.cjs", str(model), str(tokens), *[str(c[1]) for c in clips]], capture_output=True, text=True, timeout=600)
-            print(proc.stdout, proc.stderr, flush=True)
+            print(proc.stdout, flush=True)
+            for line in proc.stderr.splitlines():
+                print(line if len(line) < 2000 else line[:200] + " [generated runtime line omitted]", flush=True)
             proc.check_returncode()
             results = [json.loads(line.removeprefix("ECHO_RESULT ")) for line in proc.stdout.splitlines() if line.startswith("ECHO_RESULT ")]
             assert len(results) == len(clips) and clips, "Missing WASM results"
