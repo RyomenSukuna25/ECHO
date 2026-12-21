@@ -63,6 +63,21 @@ jobs:
       - run: pip install sherpa-onnx==1.12.26 numpy==2.2.6 pyarrow==19.0.1 playwright==1.51.0
       - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
       - run: python tests/indic_candidate.py
+  indic-wasm:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --package-lock=false sherpa-onnx@1.12.26
+      - run: pip install pyarrow==19.0.1 playwright==1.51.0
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
+      - run: node --check tests/indic_wasm.cjs && python tests/indic_wasm.py
   deploy:
     needs: [verify, multilingual-baseline]
     runs-on: ubuntu-24.04

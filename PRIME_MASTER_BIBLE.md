@@ -49,3 +49,6 @@ Run 50826277322 failed multilingual gate; English/media passed. New runtime tria
 
 ## 2026-12-21 — Repair Indic benchmark dependency
 Run 50837950415 verify passed, multilingual baseline failed, deploy skipped. Indic candidate job 156902147762 stopped before inference: pip found no matching sherpa-onnx 1.12.14 distribution on Python 3.12. Pin 1.12.26, explicitly listed by the runner and published on PyPI. Keep fixtures, accuracy gates and production code unchanged. Candidate accuracy and browser feasibility remain unverified; next CI must execute real inference.
+
+## 2026-12-22 — WASM compatibility diagnostic
+Build 50850620078: native Indic candidate passed; browser Whisper gate failed; verify passed and deployment skipped. Add independent Node WebAssembly benchmark using pinned sherpa-onnx 1.12.26 and its upstream NeMo CTC example API (nodejs-examples/test-offline-nemo-ctc.js at v1.12.26). Reuse identical pinned models, fixtures and thresholds; log WER and RTF, release stream/recognizer resources. This isolates WASM kernel/model compatibility before browser integration; Node success is not browser, mobile or offline proof. No production changes or gate relaxation. CI pending.
