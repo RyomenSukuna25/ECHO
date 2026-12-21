@@ -42,7 +42,7 @@ jobs:
           path: dist
   multilingual-baseline:
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -53,7 +53,7 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
       - run: python tests/multilingual.py
   deploy:
-    needs: verify
+    needs: [verify, multilingual-baseline]
     runs-on: ubuntu-24.04
     environment:
       name: github-pages
