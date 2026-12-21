@@ -55,3 +55,6 @@ Build 50850620078: native Indic candidate passed; browser Whisper gate failed; v
 
 ## 2026-12-22 — WASM initialization diagnostics
 Build 50885453190: native candidate and verify passed; WASM failed before any result with numeric C++ exception 413115952, Whisper gate failed and deployment skipped. Explicitly configure 16 kHz/80-bin features and greedy decoding, enable recognizer debug, check readable files and log initialization stages. Use object waveform argument; suppress only oversized generated JS lines in diagnostic output. No threshold or production changes. This is a diagnostic trial, not a proven fix; CI must establish compatibility.
+
+## 2026-12-22 — Controlled WASM runtime upgrade
+Build 50895386811: verify and native Indic passed, WASM initialization still throws 413115952 despite readable model and correct NeMo configuration. Whisper gate failed; deploy skipped. Test published sherpa-onnx WASM 2.0.4 (https://www.npmjs.com/package/sherpa-onnx) instead of 1.12.26 in diagnostic job only. Keep model revision, fixtures, decoding config and thresholds unchanged; log exception and runtime version. Node WASM success would not prove browser compatibility. No production or user-data changes. CI pending.

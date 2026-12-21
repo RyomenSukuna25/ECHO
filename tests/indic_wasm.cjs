@@ -1,10 +1,11 @@
-// WASM-only diagnostic using the upstream v1.12.26 Node API.
+// WASM-only diagnostic using the upstream Node WASM API.
 const sherpa = require('sherpa-onnx');
 const [model,tokens,...files] = process.argv.slice(2);
 const fs = require('node:fs');
 for (const file of [model,tokens,...files]) fs.accessSync(file,fs.constants.R_OK);
 console.error('ECHO_STAGE recognizer initialization', JSON.stringify({model,tokens,bytes:fs.statSync(model).size}));
-const recognizer = sherpa.createOfflineRecognizer({featConfig:{sampleRate:16000,featureDim:80},modelConfig:{nemoCtc:{model},tokens,numThreads:1,provider:'cpu',debug:1},decodingMethod:'greedy_search'});
+let recognizer;
+try { recognizer = sherpa.createOfflineRecognizer({featConfig:{sampleRate:16000,featureDim:80},modelConfig:{nemoCtc:{model},tokens,numThreads:1,provider:'cpu',debug:1},decodingMethod:'greedy_search'}); } catch (error) { console.error('ECHO_INIT_FAILURE', typeof error, String(error), error?.stack || ''); throw error; }
 console.error('ECHO_STAGE recognizer initialized');
 try {
   for (const file of files) {
