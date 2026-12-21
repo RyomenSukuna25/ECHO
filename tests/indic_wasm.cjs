@@ -32,7 +32,11 @@ try {
     const stream = recognizer.createStream();
     try {
       const start = performance.now();
-      stream.acceptWaveform({sampleRate:wave.sampleRate,samples:wave.samples});
+      // WASM wrapper differs from the native Node addon: positional arguments.
+      console.error('ECHO_STAGE acceptWaveform signature', stream.acceptWaveform.toString().slice(0,600));
+      if (stream.acceptWaveform.length !== 2) throw Error('Unexpected WASM acceptWaveform arity: '+stream.acceptWaveform.length);
+      stream.acceptWaveform(wave.sampleRate,wave.samples);
+      console.error('ECHO_STAGE waveform accepted');
       recognizer.decode(stream);
       console.log('ECHO_RESULT '+JSON.stringify({text:recognizer.getResult(stream).text,seconds:(performance.now()-start)/1000}));
     } finally { stream.free(); }

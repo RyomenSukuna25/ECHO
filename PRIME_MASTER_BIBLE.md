@@ -61,3 +61,7 @@ Build 50895386811: verify and native Indic passed, WASM initialization still thr
 
 ## 2026-12-22 — WASM initialization passed; repair fixture input
 Build 17 (50906740020) on bba94c96: Sherpa 2.0.4 initializes Hindi IndicConformer successfully, reads model metadata; fails at OfflineStream.acceptWaveform because samples is undefined after readWave. Replace wrapper WAV loading in Node benchmark with strict RIFF PCM16 mono 16 kHz parser and Float32 normalization; log sample count. Keep model, runtime, fixtures and accuracy thresholds unchanged. Upstream WASM example confirms object {sampleRate,samples}. Native Indic and verify passed; Whisper baseline failed; deployment skipped. New test pending; browser integration still not verified.
+
+
+## 2026-12-22 — WASM waveform API correction
+Build 18 (50918613635): recognizer initialized and strict PCM parser produced 195840 samples, but sherpa-onnx-asr.js:1899 dereferenced undefined samples. Native addon object signature is not the WASM positional signature. Trial sampleRate,samples positional call with arity guard and function signature logging; unchanged fixtures, model, runtime and WER gates. Verify and native candidate passed; deployment skipped. Pending CI; no production change.
