@@ -1,14 +1,15 @@
-// Keep the previously verified English path small. Test unquantized multilingual
-// decoding against the same real speech fixtures before any Pages release.
-let current,key,modulePromise;
+// Isolate the multilingual runtime upgrade from the verified English path.
+let current,key;
+const modules=new Map();
 function precision(language){
-  return ['hindi','marathi'].includes(language) ? 'fp32' : 'q8';
+  return 'q8';
 }
 async function model(id,language){
-  const dtype=precision(language), nextKey=id+':'+dtype;
+  const dtype=precision(language), version=['hindi','marathi'].includes(language)?'3.7.2':'3.0.0', nextKey=id+':'+dtype+':'+version;
   if(current&&key===nextKey)return current;
   if(current){await current.dispose();current=null;key=null}
-  const {pipeline,env}=await(modulePromise??=import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.0.0'));
+  if(!modules.has(version))modules.set(version,import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@'+version));
+  const {pipeline,env}=await modules.get(version);
   env.allowLocalModels=false;
   env.useBrowserCache=true;
   if(env.backends?.onnx?.wasm)env.backends.onnx.wasm.numThreads=1;
@@ -22,7 +23,11 @@ self.onmessage=async({data:m})=>{
     if(m.type==='prepare'){self.postMessage({type:'ready'});return}
     self.postMessage({type:'processing'});
     const options={chunk_length_s:30,stride_length_s:5,return_timestamps:true,task:'transcribe'};
-    if(m.language)options.language=m.language;
+    if(m.language)options.language=({hindi:'hi',marathi:'mr'})[m.language]||m.language;
+    if(['hindi','marathi'].includes(m.language)){
+      const config=p.model.generation_config;
+      console.info('ECHO language diagnostic',options.language,JSON.stringify(config?.lang_to_id?.['<|'+options.language+'|>']),JSON.stringify(config?.task_to_id),JSON.stringify(config?.forced_decoder_ids));
+    }
     const out=await p(new Float32Array(m.pcm),options);
     self.postMessage({type:'result',text:out.text??'',chunks:out.chunks??[]});
   }catch(e){self.postMessage({type:'error',message:e?.message??String(e)})}

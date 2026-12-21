@@ -63,6 +63,7 @@ def main():
                 page = context.new_page()
                 page.on("dialog", lambda d: d.accept())
                 page.on("pageerror", lambda e: print("Browser error:", e, flush=True))
+                page.on("console", lambda msg: print(msg.text, flush=True) if "ECHO language diagnostic" in msg.text else None)
                 page.goto(f"http://127.0.0.1:{server.server_port}/")
                 page.wait_for_function("navigator.serviceWorker.controller !== null")
                 scores_by_model[model] = {}
