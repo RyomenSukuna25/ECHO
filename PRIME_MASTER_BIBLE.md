@@ -46,3 +46,6 @@ Run 50817131689 failed: fp32 Tiny Hindi/Marathi WER 1.022/1.248, Base Hindi firs
 
 ## 2026-12-21 — Independent IndicConformer candidate benchmark
 Run 50826277322 failed multilingual gate; English/media passed. New runtime trial reproduced prior q8 WER (Hindi/Marathi Tiny 5.067/3.849, Base 1.000/3.276). Add independent Sherpa-ONNX CPU diagnostic on identical six FLEURS fixtures, using community AI4Bharat CTC INT8 exports pinned to HF revision 8dba92803f4f207c9f043c26583fc0447337da7f (https://huggingface.co/parismitaglobalsolutions/indicconformer-sherpa-onnx). Log model hashes, WER, reference/hypothesis and RTF; same thresholds. Native diagnostic only, not proof of browser compatibility; no production code or deployment gate changes. Model provenance/license and browser WASM integration must be validated before shipping. CI pending.
+
+## 2026-12-21 — Repair Indic benchmark dependency
+Run 50837950415 verify passed, multilingual baseline failed, deploy skipped. Indic candidate job 156902147762 stopped before inference: pip found no matching sherpa-onnx 1.12.14 distribution on Python 3.12. Pin 1.12.26, explicitly listed by the runner and published on PyPI. Keep fixtures, accuracy gates and production code unchanged. Candidate accuracy and browser feasibility remain unverified; next CI must execute real inference.

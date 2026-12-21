@@ -60,7 +60,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install sherpa-onnx==1.12.14 numpy==2.2.6 pyarrow==19.0.1 playwright==1.51.0
+      - run: pip install sherpa-onnx==1.12.26 numpy==2.2.6 pyarrow==19.0.1 playwright==1.51.0
       - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
       - run: python tests/indic_candidate.py
   deploy:
