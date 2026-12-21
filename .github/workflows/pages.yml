@@ -52,6 +52,17 @@ jobs:
       - run: pip install playwright==1.51.0 pyarrow==19.0.1 && python -m playwright install --with-deps chromium
       - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
       - run: python tests/multilingual.py
+  indic-candidate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install sherpa-onnx==1.12.14 numpy==2.2.6 pyarrow==19.0.1 playwright==1.51.0
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
+      - run: python tests/indic_candidate.py
   deploy:
     needs: [verify, multilingual-baseline]
     runs-on: ubuntu-24.04
