@@ -16,6 +16,7 @@ def download(name, dest):
     print(name, dest.stat().st_size, h.hexdigest(), flush=True)
 
 def main():
+    subprocess.run(['node', 'tests/indic_browser_inventory.cjs'], check=True, timeout=60)
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
         tokens = root / "tokens.txt"

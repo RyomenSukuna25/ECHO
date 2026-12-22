@@ -65,3 +65,6 @@ Build 17 (50906740020) on bba94c96: Sherpa 2.0.4 initializes Hindi IndicConforme
 
 ## 2026-12-22 — WASM waveform API correction
 Build 18 (50918613635): recognizer initialized and strict PCM parser produced 195840 samples, but sherpa-onnx-asr.js:1899 dereferenced undefined samples. Native addon object signature is not the WASM positional signature. Trial sampleRate,samples positional call with arity guard and function signature logging; unchanged fixtures, model, runtime and WER gates. Verify and native candidate passed; deployment skipped. Pending CI; no production change.
+
+## 2026-12-22 — Browser distribution inventory
+Build 19 (50929789211): Node WASM Hindi/Marathi mean WER 0.187/0.184, all six clips pass existing thresholds; production Whisper gate still fails and deploy skipped. Each INT8 model is 197595593 bytes. Add a diagnostic inventory of the exact installed npm package entry, browser/export metadata, JS/WASM/data assets and runtime environment markers before choosing a browser loader. Run in existing WASM job before inference. This is packaging evidence, not browser inference or a production integration; no threshold, production, or user data changes.
