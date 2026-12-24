@@ -26,3 +26,13 @@ function scan(dir) {
   }
 }
 scan(root);
+
+
+ // Inspect concrete loader boundaries to determine whether a worker shim is feasible.
+ for (const name of ['index.js','sherpa-onnx-wasm-nodejs.js','sherpa-onnx-asr.js']) {
+   const source=fs.readFileSync(path.join(root,name),'utf8');
+   for(const marker of ['module.exports','ENVIRONMENT_IS_NODE','ENVIRONMENT_IS_WORKER','FS_writeFile','createOfflineRecognizer','locateFile','onRuntimeInitialized','require(']) {
+     const i=source.indexOf(marker);
+     if(i>=0) console.log('ECHO_LOADER_BOUNDARY',JSON.stringify({name,marker,excerpt:source.slice(Math.max(0,i-100),i+350)}));
+   }
+ }

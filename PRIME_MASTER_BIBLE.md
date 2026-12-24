@@ -68,3 +68,6 @@ Build 18 (50918613635): recognizer initialized and strict PCM parser produced 19
 
 ## 2026-12-22 — Browser distribution inventory
 Build 19 (50929789211): Node WASM Hindi/Marathi mean WER 0.187/0.184, all six clips pass existing thresholds; production Whisper gate still fails and deploy skipped. Each INT8 model is 197595593 bytes. Add a diagnostic inventory of the exact installed npm package entry, browser/export metadata, JS/WASM/data assets and runtime environment markers before choosing a browser loader. Run in existing WASM job before inference. This is packaging evidence, not browser inference or a production integration; no threshold, production, or user data changes.
+
+## 2026-12-25 — Browser loader boundary diagnostic
+Run 50958235797 confirms the npm entry is Node CommonJS and the WASM glue has web/worker markers. Add bounded source excerpts for loader exports, environment detection, virtual filesystem and initialization hooks to identify a safe browser adapter. Existing Node speech benchmark and production gate remain unchanged. Browser inference is not yet proven; CI pending.
