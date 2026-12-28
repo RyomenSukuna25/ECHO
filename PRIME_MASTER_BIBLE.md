@@ -74,3 +74,6 @@ Run 50958235797 confirms the npm entry is Node CommonJS and the WASM glue has we
 
 ## 2026-12-28 — Independent browser engine integration trial
 Run 51681624353 verified Node WASM Hindi/Marathi mean WER 0.187/0.184; Whisper browser baseline failed. Add isolated classic browser worker using pinned Sherpa 2.0.4, awaited runtime initialization, same-origin virtual filesystem asset mounting, PCM decoding and cleanup. Extend existing Indic WASM CI job with Chromium and the same six real FLEURS clips and unchanged WER thresholds. Browser export compatibility, accuracy and memory not yet verified; production routing, deployment gate and user data unchanged. Model licensing, offline/mobile/Hinglish remain open.
+
+## 2026-12-29 — Browser-specific runtime trial
+Build 22 (52290351725) failed Chromium initialization with require is not defined; Hindi Node WASM WER 0.187, verify and native candidate passed, deploy skipped. Replace Node loader in browser diagnostic with upstream sherpa_onnx_web 2.0.4 package assets from pub.dev, log archive SHA256 and require expected files; support classic Module initialization and factory form, preserve real fixtures and thresholds. Package availability, API compatibility and inference pending CI; no production routing, deployment gate or data changes.

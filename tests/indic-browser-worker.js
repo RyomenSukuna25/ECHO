@@ -4,9 +4,12 @@ async function load({runtimeUrl,modelUrl,tokensUrl}) {
   if(runtime) throw Error('Use a new worker for each model');
   const base=new URL(runtimeUrl,self.location.href);
   if(base.origin!==self.location.origin) throw Error('Runtime must be same-origin');
-  importScripts(new URL('sherpa-onnx-wasm-nodejs.js',base).href);
-  if(typeof Module!=='function') throw Error('WASM factory unavailable');
-  runtime=await Module({locateFile:name=>new URL(name,base).href});
+  let ready;
+  const initialized=new Promise(resolve=>{ready=resolve;});
+  self.Module={locateFile:name=>new URL(name,base).href,onRuntimeInitialized:()=>ready(self.Module)};
+  // The browser distribution may expose a factory or a classic Module object.
+  importScripts(new URL('sherpa-onnx-wasm-web.js',base).href);
+  runtime=typeof Module==='function'?await Module({locateFile:name=>new URL(name,base).href}):await initialized;
   importScripts(new URL('sherpa-onnx-asr.js',base).href);
   if(typeof OfflineRecognizer!=='function') throw Error('OfflineRecognizer unavailable');
   async function mount(name,url){

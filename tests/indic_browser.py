@@ -9,7 +9,9 @@ def browser_trial(root, model, tokens, clips, language):
     root = Path(root)
     site = root / "browser"
     site.mkdir(exist_ok=True)
-    runtime = Path("node_modules/sherpa-onnx").resolve()
+    runtime = Path("vendor/sherpa-web/assets").resolve()
+    assert (runtime / "sherpa-onnx-wasm-web.js").is_file(), "Missing browser runtime"
+    assert (runtime / "sherpa-onnx-wasm-web.wasm").is_file(), "Missing browser WASM"
     (site / "runtime").symlink_to(runtime, target_is_directory=True)
     (site / "model.onnx").symlink_to(model.resolve())
     (site / "tokens.txt").symlink_to(tokens.resolve())
@@ -32,7 +34,7 @@ def browser_trial(root, model, tokens, clips, language):
                         const id=++seq;
                         const cleanup=()=>{clearTimeout(timer);echoWorker.removeEventListener('message',reply);echoWorker.removeEventListener('error',fail);};
                         const fail=e=>{cleanup();reject(Error(e.message||'Worker failure'));};
-                        const reply=e=>{if(e.data.id!==id)return;cleanup();if(e.data.error)reject(Error(e.data.error));else resolve(e.data);};
+                        const reply=e=>{if(e.data.id!==id)return;cleanup();if(e.data.error)reject(Error(e.data.error+' '+(e.data.stack||'')));else resolve(e.data);};
                         const timer=setTimeout(()=>{cleanup();echoWorker.terminate();reject(Error('Worker timeout'));},180000);
                         echoWorker.addEventListener('message',reply);
                         echoWorker.addEventListener('error',fail);
