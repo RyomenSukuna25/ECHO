@@ -4,6 +4,7 @@ from pathlib import Path
 import json, subprocess
 from multilingual import SOURCES, fixtures, MAX_MEAN_WER, MAX_CLIP_WER
 from accuracy import wer
+from indic_browser import browser_trial
 
 BASE = "https://huggingface.co/parismitaglobalsolutions/indicconformer-sherpa-onnx/resolve/8dba92803f4f207c9f043c26583fc0447337da7f/"
 def download(name, dest):
@@ -41,6 +42,7 @@ def main():
             mean = sum(scores)/len(scores)
             print(f"{language} WASM mean WER={mean:.3f} max={max(scores):.3f}", flush=True)
             passed.append(mean <= MAX_MEAN_WER and max(scores) <= MAX_CLIP_WER)
+            browser_trial(root, model, tokens, clips, language)
             model.unlink()
         assert len(passed) == len(SOURCES) and all(passed), "WASM candidate fails existing smoke thresholds"
 

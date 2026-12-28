@@ -75,9 +75,9 @@ jobs:
         with:
           node-version: '22'
       - run: npm install --no-save --package-lock=false sherpa-onnx@2.0.4
-      - run: pip install pyarrow==19.0.1 playwright==1.51.0
+      - run: pip install pyarrow==19.0.1 playwright==1.51.0 && python -m playwright install --with-deps chromium
       - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
-      - run: node --check tests/indic_wasm.cjs && python tests/indic_wasm.py
+      - run: node --check tests/indic_wasm.cjs && node --check tests/indic-browser-worker.js && python tests/indic_wasm.py
   deploy:
     needs: [verify, multilingual-baseline]
     runs-on: ubuntu-24.04

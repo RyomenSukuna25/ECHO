@@ -71,3 +71,6 @@ Build 19 (50929789211): Node WASM Hindi/Marathi mean WER 0.187/0.184, all six cl
 
 ## 2026-12-25 — Browser loader boundary diagnostic
 Run 50958235797 confirms the npm entry is Node CommonJS and the WASM glue has web/worker markers. Add bounded source excerpts for loader exports, environment detection, virtual filesystem and initialization hooks to identify a safe browser adapter. Existing Node speech benchmark and production gate remain unchanged. Browser inference is not yet proven; CI pending.
+
+## 2026-12-28 — Independent browser engine integration trial
+Run 51681624353 verified Node WASM Hindi/Marathi mean WER 0.187/0.184; Whisper browser baseline failed. Add isolated classic browser worker using pinned Sherpa 2.0.4, awaited runtime initialization, same-origin virtual filesystem asset mounting, PCM decoding and cleanup. Extend existing Indic WASM CI job with Chromium and the same six real FLEURS clips and unchanged WER thresholds. Browser export compatibility, accuracy and memory not yet verified; production routing, deployment gate and user data unchanged. Model licensing, offline/mobile/Hinglish remain open.
