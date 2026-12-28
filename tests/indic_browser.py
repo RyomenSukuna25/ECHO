@@ -26,6 +26,11 @@ def browser_trial(root, model, tokens, clips, language):
             try:
                 page = browser.new_page()
                 page.on("console", lambda msg: print("BROWSER", msg.text[:500], flush=True))
+                page.on("pageerror", lambda err: print("BROWSER ERROR", err, flush=True))
+                page.on("requestfailed", lambda req: print("BROWSER REQUEST FAILED", req.url, req.failure, flush=True))
+                glue = (runtime / "sherpa-onnx-wasm-web.js").read_text()
+                print("BROWSER GLUE HEAD", glue[:1800], flush=True)
+                print("BROWSER GLUE TAIL", glue[-1800:], flush=True)
                 page.goto(f"http://127.0.0.1:{server.server_port}/")
                 page.evaluate("""async () => {
                     window.echoWorker = new Worker('/worker.js');

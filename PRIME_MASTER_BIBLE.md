@@ -77,3 +77,6 @@ Run 51681624353 verified Node WASM Hindi/Marathi mean WER 0.187/0.184; Whisper b
 
 ## 2026-12-29 — Browser-specific runtime trial
 Build 22 (52290351725) failed Chromium initialization with require is not defined; Hindi Node WASM WER 0.187, verify and native candidate passed, deploy skipped. Replace Node loader in browser diagnostic with upstream sherpa_onnx_web 2.0.4 package assets from pub.dev, log archive SHA256 and require expected files; support classic Module initialization and factory form, preserve real fixtures and thresholds. Package availability, API compatibility and inference pending CI; no production routing, deployment gate or data changes.
+
+## 2026-12-29 — Browser startup boundary diagnostic
+Build 23 (52373386061) fetched only browser JS, no WASM request before 180s timeout. Add factory export discovery, callback/abort/locateFile logging, 45s classic callback failure, glue head/tail and network failure diagnostics; unchanged speech fixtures and WER gates. Experimental only; no production routing change.
