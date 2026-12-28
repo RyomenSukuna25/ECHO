@@ -12,8 +12,8 @@ async function load({runtimeUrl,modelUrl,tokensUrl}) {
   stage('import start');
   // The browser distribution may expose a factory or a classic Module object.
   importScripts(new URL('sherpa-onnx-wasm-web.js',base).href);
-  stage('import complete',JSON.stringify({module:typeof Module,createModule:typeof self.createModule,createSherpaOnnxModule:typeof self.createSherpaOnnxModule,globals:Object.keys(self).filter(k=>/module|sherpa/i.test(k))}));
-  const factory=[typeof Module==='function'?Module:null,self.createModule,self.createSherpaOnnxModule].find(x=>typeof x==='function');
+  stage('import complete',JSON.stringify({module:typeof Module,sherpaFactory:typeof self.SherpaOnnx,createModule:typeof self.createModule,createSherpaOnnxModule:typeof self.createSherpaOnnxModule,globals:Object.keys(self).filter(k=>/module|sherpa/i.test(k))}));
+  const factory=[typeof Module==='function'?Module:null,self.SherpaOnnx,self.createModule,self.createSherpaOnnxModule].find(x=>typeof x==='function');
   if(factory){stage('factory start',factory.name);runtime=await factory(config);}
   else {stage('classic callback wait');runtime=await Promise.race([initialized,new Promise((_,reject)=>setTimeout(()=>reject(Error('Classic runtime callback missing after 45s')),45000))]);}
   stage('runtime ready');

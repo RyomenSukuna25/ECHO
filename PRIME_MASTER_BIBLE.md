@@ -80,3 +80,7 @@ Build 22 (52290351725) failed Chromium initialization with require is not define
 
 ## 2026-12-29 — Browser startup boundary diagnostic
 Build 23 (52373386061) fetched only browser JS, no WASM request before 180s timeout. Add factory export discovery, callback/abort/locateFile logging, 45s classic callback failure, glue head/tail and network failure diagnostics; unchanged speech fixtures and WER gates. Experimental only; no production routing change.
+
+
+### 2026-12-29 — Build 24 factory correction
+Build 52393067870 failed browser initialization: downloaded glue explicitly declares `var SherpaOnnx` as async factory; worker incorrectly waited for classic callback. Add exact exported factory to detection and log its type. Existing real speech gates unchanged; Node Hindi mean WER 0.187, verify and native candidate passed, Whisper baseline failed. Browser inference and deployment remain unverified pending CI.
