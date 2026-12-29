@@ -15,7 +15,9 @@ with tempfile.TemporaryDirectory() as tmp:
         page=context.new_page()
         page.goto(f'http://127.0.0.1:{server.server_port}/')
         page.wait_for_function('navigator.serviceWorker.controller !== null')
-        page.locator('#file').set_input_files(str(src))
+        with page.expect_file_chooser() as chooser: page.locator('#extractBrowse').click()
+        chooser.value.set_files(str(src))
+        page.wait_for_function("!document.querySelector('#extractAudio').disabled")
         for fmt,offline in (('mp3',False),('wav',False),('mp3',True),('wav',True)):
             if offline:
                 page.close()

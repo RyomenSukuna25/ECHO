@@ -1,0 +1,4 @@
+# Indic speech components
+Sherpa-ONNX browser runtime from sherpa_onnx_web 2.0.4 (https://pub.dev/packages/sherpa_onnx_web); upstream https://github.com/k2-fsa/sherpa-onnx (Apache-2.0). The exact upstream package is retained in vendor/sherpa-web, including its notices.
+AI4Bharat IndicConformer source models: https://github.com/AI4Bharat/IndicConformerASR (MIT).
+Community INT8 ONNX export: https://huggingface.co/parismitaglobalsolutions/indicconformer-sherpa-onnx/tree/8dba92803f4f207c9f043c26583fc0447337da7f (publisher identifies source model license as MIT and export repository as Apache-2.0). Model bytes fetched directly from publisher, not bundled or modified by ECHO. Pinned revisions and verified SHA-256 in indic-worker.js. User audio is not transmitted. Third-party model terms remain applicable.

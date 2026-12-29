@@ -20,8 +20,9 @@ jobs:
           python-version: '3.12'
       - run: python scripts/icons.py
       - run: bash scripts/vendor-media.sh
-      - run: node --check app.js && node --check engine-worker.js && node --check sw.js && node --input-type=module --check < media.js
-      - run: pip install playwright==1.51.0 && python -m playwright install --with-deps chromium
+      - run: bash scripts/vendor-sherpa-web.sh
+      - run: node --check app.js && node --check engine-worker.js && node --check indic-worker.js && node --check sw.js && node --input-type=module --check < media.js
+      - run: pip install playwright==1.51.0 pyarrow==19.0.1 && python -m playwright install --with-deps chromium
       - run: python tests/accuracy.py
       - run: python tests/smoke.py
       - name: Install native media test tools
@@ -32,7 +33,10 @@ jobs:
       - name: Real English speech gate
         timeout-minutes: 12
         run: python tests/asr.py
-      - run: mkdir -p dist && cp index.html styles.css app.js engine-worker.js sw.js media.js manifest.webmanifest dist/ && cp -r icons vendor dist/
+      - name: Shipped Hindi and Marathi browser speech gate
+        timeout-minutes: 30
+        run: python tests/indic_app.py
+      - run: mkdir -p dist && cp index.html styles.css app.js engine-worker.js indic-worker.js sw.js media.js manifest.webmanifest THIRD_PARTY_INDIC.md dist/ && cp -r icons vendor dist/
       - uses: actions/upload-artifact@v4
         with:
           name: echo-pwa
@@ -41,6 +45,8 @@ jobs:
         with:
           path: dist
   multilingual-baseline:
+    if: github.event_name == 'workflow_dispatch'
+    continue-on-error: true
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     steps:
@@ -80,7 +86,7 @@ jobs:
       - run: bash scripts/vendor-sherpa-web.sh
       - run: node --check tests/indic_wasm.cjs && node --check tests/indic-browser-worker.js && python tests/indic_wasm.py
   deploy:
-    needs: [verify, multilingual-baseline]
+    needs: [verify, indic-wasm]
     runs-on: ubuntu-24.04
     environment:
       name: github-pages

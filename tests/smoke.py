@@ -20,8 +20,11 @@ with tempfile.TemporaryDirectory() as t:
   page.wait_for_selector('text=No saved sessions yet.')
   assert page.locator('#transcribe').is_disabled()
   assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
-  page.locator('#file').set_input_files(f)
-  assert page.locator('#transcribe').is_enabled()
+  with page.expect_file_chooser() as picker: page.locator('#browseAudio').click()
+  picker.value.set_files(f)
+  page.wait_for_function("!document.querySelector('#transcribe').disabled")
+  assert page.locator('#sourceActions').is_visible()
+  assert 'tone.wav' in page.locator('#filename').inner_text()
   page.locator('#text').fill('A test transcript for storage.')
   page.locator('#save').click()
   page.wait_for_selector('text=Saved on this device.')
@@ -33,7 +36,11 @@ with tempfile.TemporaryDirectory() as t:
   page.locator('#record').click();page.wait_for_selector('text=Microphone active.')
   page.wait_for_timeout(1200);page.locator('#stop').click()
   page.wait_for_selector('text=Recording captured. Ready to transcribe.')
-  c.set_offline(True);page.reload();page.locator('.entry button').first.click()
+  page.wait_for_selector('text=Recording saved locally.')
+  assert page.locator('#sourceActions').is_visible()
+  with page.expect_download() as audio: page.locator('#downloadSource').click()
+  assert len(open(audio.value.path(),'rb').read())>0
+  c.set_offline(True);page.reload();page.locator('.entry button',has_text='tone').first.click()
   assert page.locator('#text').input_value()=='A test transcript for storage.'
   assert not errors,errors
   b.close()
