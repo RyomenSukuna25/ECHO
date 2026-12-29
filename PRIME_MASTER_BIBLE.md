@@ -90,3 +90,6 @@ Build 25 (52402037729) passed isolated Chromium IndicConformer on all six real F
 
 ## 2026-12-30 — ECHO 0.4 focused workspace candidate
 Build 26 passed shipped UI, English, Hindi/Marathi and offline media/ASR, Pages deployment. Add responsive visual hero and functional Overview, Record, Audio lab, Transcript and Library views, shared source context, route source actions and mobile navigation without replacing engines or database. Overview remains default for continuity; focused views are optional. Extend mobile smoke test to verify navigation and source retention. Bump shell cache only. Pending CI and physical Android review; no claim of music separation, Hinglish or full premium redesign.
+
+## 2026-12-30 — Audio Lab increment
+Build 27 UI and MP4 extraction passed; English online WER 0, offline test timed out and deploy skipped. Bound offline navigation and add failure diagnostics; retain offline accuracy gate. Add local embedded title/artist/album metadata reader using existing FFmpeg runtime, optional soundtrack start/end trimming, and metadata fixture test. This is not acoustic fingerprint recognition or source separation; no external catalogue or paid API selected. Pending CI; offline English root cause not yet established.

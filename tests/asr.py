@@ -28,7 +28,7 @@ with tempfile.TemporaryDirectory() as tmp:
         page.locator("#language").select_option("english")
         start=time.monotonic()
         page.locator("#transcribe").click()
-        page.wait_for_function("() => /Transcription complete|Engine error|Engine failed|Audio error/.test(document.querySelector('#status').textContent)",timeout=540000)
+        page.wait_for_function("() => /Transcription complete|Engine error|Engine failed|Audio error/.test(document.querySelector('#status').textContent)",timeout=180000)
         elapsed=time.monotonic()-start
         status=page.locator("#status").inner_text()
         assert status.startswith("Transcription complete"),status
@@ -39,7 +39,10 @@ with tempfile.TemporaryDirectory() as tmp:
         page.close()
         context.set_offline(True)
         page=context.new_page()
-        page.goto(f"http://127.0.0.1:{server.server_port}/")
+        page.on('pageerror',lambda e: print('Offline browser error:',e,flush=True))
+        page.on('requestfailed',lambda r: print('Offline request failed:',r.url,r.failure,flush=True))
+        page.goto(f"http://127.0.0.1:{server.server_port}/",timeout=30000)
+        page.wait_for_function('navigator.serviceWorker.controller !== null',timeout=30000)
         page.locator("#file").set_input_files(str(fixture))
         page.locator("#language").select_option("english")
         start=time.monotonic()

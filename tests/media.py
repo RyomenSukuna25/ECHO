@@ -8,7 +8,7 @@ server=ThreadingHTTPServer(('127.0.0.1',0),SimpleHTTPRequestHandler)
 Thread(target=server.serve_forever,daemon=True).start()
 with tempfile.TemporaryDirectory() as tmp:
     src=Path(tmp)/'clip.mp4'
-    subprocess.run(['ffmpeg','-v','error','-f','lavfi','-i','color=c=blue:s=160x120:r=15','-f','lavfi','-i','sine=frequency=440:sample_rate=44100','-t','2','-c:v','mpeg4','-c:a','aac',str(src)],check=True)
+    subprocess.run(['ffmpeg','-v','error','-f','lavfi','-i','color=c=blue:s=160x120:r=15','-f','lavfi','-i','sine=frequency=440:sample_rate=44100','-t','2','-metadata','title=ECHO Test Track','-metadata','artist=ECHO Test Artist','-c:v','mpeg4','-c:a','aac',str(src)],check=True)
     with sync_playwright() as p:
         browser=p.chromium.launch()
         context=browser.new_context(accept_downloads=True,viewport={'width':390,'height':844})
@@ -18,6 +18,9 @@ with tempfile.TemporaryDirectory() as tmp:
         with page.expect_file_chooser() as chooser: page.locator('#extractBrowse').click()
         chooser.value.set_files(str(src))
         page.wait_for_function("!document.querySelector('#extractAudio').disabled")
+        page.locator('#inspectTrack').click()
+        page.wait_for_function("document.querySelector('#trackInfo').textContent.includes('ECHO Test Track')",timeout=120000)
+        assert 'ECHO Test Artist' in page.locator('#trackInfo').inner_text()
         for fmt,offline in (('mp3',False),('wav',False),('mp3',True),('wav',True)):
             if offline:
                 page.close()
