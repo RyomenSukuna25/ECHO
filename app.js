@@ -75,4 +75,10 @@ if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch
 openDb().then(d=>{db=d;return list()}).catch(e=>status(e.message));controls();
 $('inspectTrack').onclick=async()=>{if(!source||busy||recording||opening)return;const j=++job;extracting=true;setBusy(true);$('bar').hidden=true;$('trackInfo').textContent='Reading embedded tags…';try{const tags=await inspectTrack(source);if(j===job)$('trackInfo').textContent=Object.keys(tags).length?Object.entries(tags).map(([k,v])=>k+': '+v).join('\n'):'No embedded song tags found. Acoustic recognition is not available yet.'}catch(e){if(j===job)$('trackInfo').textContent='Metadata read failed: '+e.message}finally{if(j===job){extracting=false;setBusy(false)}}};
 
-bindCloud(()=>{const s=session();if(!currentId)currentId=s.id;return s});
+bindCloud(()=>{const s=session();if(!currentId)currentId=s.id;return s},async x=>{
+ if(!db)throw Error('Local storage unavailable.');
+ if(busy||recording||opening)throw Error('Finish the current operation first.');
+ if(!x||typeof x.transcript!=='string')throw Error('Invalid backup.');
+ const item={id:crypto.randomUUID(),title:String(x.title||'Untitled session')+' (restored)',text:x.transcript,segments:Array.isArray(x.segments)?x.segments:[],sourceName:'',sourceDuration:Math.max(0,Number(x.duration_seconds)||0),model:'Xenova/whisper-tiny',language:x.language||'english',updated:new Date().toISOString(),audio:null};
+ await op('readwrite',s=>s.put(item));await list();
+});

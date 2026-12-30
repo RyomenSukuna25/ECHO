@@ -99,3 +99,6 @@ Build 28 (52600631590) passed verify, Indic WASM, candidate and deploy. Add loca
 
 ## 2026-12-30 — Optional Supabase backup candidate
 Owner supplied ECHO public URL/publishable key and confirmed SQL/RLS and email setup. Add direct Auth REST signup/login/logout, in-memory token only, explicit transcript-only backup and private list; no audio upload, no automatic sync, no persisted password or token, no service key. Keep local app independent. Include module in shell and deployment. Live authenticated RLS and cross-account tests pending; no claim of verified cloud connection. Session expiry requires sign-in again. Cloud restore and audio storage deferred.
+
+## 2026-12-31 — Cloud restoration increment
+Build 30 (52691360893) completed successfully. Add explicit restore as new local transcript-only copy, never overwrite local sessions, and in-memory refresh token renewal before authenticated requests. No audio upload or automatic sync. Clear cloud list when auth is lost. Live two-account RLS, email confirmation and restoration verification remain pending; new commit CI pending. Repeated restore intentionally creates separate copies.
