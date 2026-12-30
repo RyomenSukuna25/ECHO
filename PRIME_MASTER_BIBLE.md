@@ -102,3 +102,6 @@ Owner supplied ECHO public URL/publishable key and confirmed SQL/RLS and email s
 
 ## 2026-12-31 — Cloud restoration increment
 Build 30 (52691360893) completed successfully. Add explicit restore as new local transcript-only copy, never overwrite local sessions, and in-memory refresh token renewal before authenticated requests. No audio upload or automatic sync. Clear cloud list when auth is lost. Live two-account RLS, email confirmation and restoration verification remain pending; new commit CI pending. Repeated restore intentionally creates separate copies.
+
+## 2026-12-31 — Cloud contract and anonymous security gate
+Build 31 queued at inspection; this commit supersedes it on main. Restrict list by authenticated ID, reject foreign rows before rendering, report uncertain server logout and avoid global logout. Add browser contract with intercepted API covering sign-in, refresh, backup without audio, local restoration, logout and two-account fixture rejection. This does not prove Supabase RLS. Add separate manually dispatched live read-only anonymous SELECT privilege test (limit=0; require PostgreSQL 42501). No production accounts or credentials created, no private records retrieved, no audio storage enabled. Owner must verify email confirmation redirect and authenticated cross-account RLS before enabling private audio backups. CI pending.

@@ -25,6 +25,9 @@ jobs:
       - run: pip install playwright==1.51.0 pyarrow==19.0.1 && python -m playwright install --with-deps chromium
       - run: python tests/accuracy.py
       - run: python tests/smoke.py
+      - name: Cloud browser contract (mock API, no real accounts)
+        timeout-minutes: 3
+        run: python tests/cloud.py
       - name: Install native media test tools
         run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg && ffmpeg -version && ffprobe -version
       - name: MP4 soundtrack extraction gate
