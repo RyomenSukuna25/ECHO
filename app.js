@@ -1,3 +1,4 @@
+import {bindCloud} from './cloud.js';
 import {extractTrack, cancelExtraction, inspectTrack} from './media.js';
 const $=id=>document.getElementById(id);
 let extracting=false, extractedURL=null, extractedName='', workerKind=null;
@@ -73,3 +74,5 @@ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();install=e;$
 if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(e=>console.warn(e));
 openDb().then(d=>{db=d;return list()}).catch(e=>status(e.message));controls();
 $('inspectTrack').onclick=async()=>{if(!source||busy||recording||opening)return;const j=++job;extracting=true;setBusy(true);$('bar').hidden=true;$('trackInfo').textContent='Reading embedded tags…';try{const tags=await inspectTrack(source);if(j===job)$('trackInfo').textContent=Object.keys(tags).length?Object.entries(tags).map(([k,v])=>k+': '+v).join('\n'):'No embedded song tags found. Acoustic recognition is not available yet.'}catch(e){if(j===job)$('trackInfo').textContent='Metadata read failed: '+e.message}finally{if(j===job){extracting=false;setBusy(false)}}};
+
+bindCloud(()=>{const s=session();if(!currentId)currentId=s.id;return s});

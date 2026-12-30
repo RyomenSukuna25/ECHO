@@ -96,3 +96,6 @@ Build 27 UI and MP4 extraction passed; English online WER 0, offline test timed 
 
 ## 2026-12-30 — Indic long-audio diagnostic
 Build 28 (52600631590) passed verify, Indic WASM, candidate and deploy. Add local worker diagnostics for PCM allocation, chunk count and elapsed inference time without logging speech or changing the five-minute safety cap. Existing speech gates unchanged. CI pending; bounded decoding, recovery and mobile memory remain open.
+
+## 2026-12-30 — Optional Supabase backup candidate
+Owner supplied ECHO public URL/publishable key and confirmed SQL/RLS and email setup. Add direct Auth REST signup/login/logout, in-memory token only, explicit transcript-only backup and private list; no audio upload, no automatic sync, no persisted password or token, no service key. Keep local app independent. Include module in shell and deployment. Live authenticated RLS and cross-account tests pending; no claim of verified cloud connection. Session expiry requires sign-in again. Cloud restore and audio storage deferred.

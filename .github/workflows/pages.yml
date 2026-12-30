@@ -21,7 +21,7 @@ jobs:
       - run: python scripts/icons.py
       - run: bash scripts/vendor-media.sh
       - run: bash scripts/vendor-sherpa-web.sh
-      - run: node --check app.js && node --check engine-worker.js && node --check indic-worker.js && node --check sw.js && node --input-type=module --check < media.js
+      - run: node --input-type=module --check < cloud.js && node --check app.js && node --check engine-worker.js && node --check indic-worker.js && node --check sw.js && node --input-type=module --check < media.js
       - run: pip install playwright==1.51.0 pyarrow==19.0.1 && python -m playwright install --with-deps chromium
       - run: python tests/accuracy.py
       - run: python tests/smoke.py
@@ -36,7 +36,7 @@ jobs:
       - name: Shipped Hindi and Marathi browser speech gate
         timeout-minutes: 30
         run: python tests/indic_app.py
-      - run: mkdir -p dist && cp index.html styles.css app.js engine-worker.js indic-worker.js sw.js media.js manifest.webmanifest THIRD_PARTY_INDIC.md dist/ && cp -r icons vendor dist/
+      - run: mkdir -p dist && cp index.html styles.css app.js cloud.js engine-worker.js indic-worker.js sw.js media.js manifest.webmanifest THIRD_PARTY_INDIC.md dist/ && cp -r icons vendor dist/
       - uses: actions/upload-artifact@v4
         with:
           name: echo-pwa
