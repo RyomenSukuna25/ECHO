@@ -43,7 +43,8 @@ self.onmessage=async({data:m})=>{
   if(!samples.length)throw Error('No audio samples');
   if(samples.length>16000*300)throw Error('Indic preview supports clips up to five minutes; split longer recordings.');
   send({type:'processing'});
-  const chunks=[],step=16000*25;
+  const chunks=[],step=16000*25,started=performance.now();
+  console.info('ECHO Indic diagnostic', {language,pcmBytes:samples.byteLength,audioSeconds:samples.length/16000,chunkCount:Math.ceil(samples.length/step)});
   for(let offset=0;offset<samples.length;offset+=step){
    const stream=recognizer.createStream();
    try{
@@ -55,6 +56,7 @@ self.onmessage=async({data:m})=>{
    }finally{stream.free()}
    send({type:'progress',status:'Transcribing locally',progress:Math.min(100,(offset+step)/samples.length*100)});
   }
+  console.info('ECHO Indic completion', {language,audioSeconds:samples.length/16000,inferenceMs:Math.round(performance.now()-started),nonemptyChunks:chunks.length});
   send({type:'result',text:chunks.map(c=>c.text).join(' '),chunks});
  }catch(e){send({type:'error',message:e?.message||String(e)})}
  finally{busy=false}

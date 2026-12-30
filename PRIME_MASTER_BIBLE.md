@@ -93,3 +93,6 @@ Build 26 passed shipped UI, English, Hindi/Marathi and offline media/ASR, Pages 
 
 ## 2026-12-30 — Audio Lab increment
 Build 27 UI and MP4 extraction passed; English online WER 0, offline test timed out and deploy skipped. Bound offline navigation and add failure diagnostics; retain offline accuracy gate. Add local embedded title/artist/album metadata reader using existing FFmpeg runtime, optional soundtrack start/end trimming, and metadata fixture test. This is not acoustic fingerprint recognition or source separation; no external catalogue or paid API selected. Pending CI; offline English root cause not yet established.
+
+## 2026-12-30 — Indic long-audio diagnostic
+Build 28 (52600631590) passed verify, Indic WASM, candidate and deploy. Add local worker diagnostics for PCM allocation, chunk count and elapsed inference time without logging speech or changing the five-minute safety cap. Existing speech gates unchanged. CI pending; bounded decoding, recovery and mobile memory remain open.
