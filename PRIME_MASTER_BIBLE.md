@@ -105,3 +105,7 @@ Build 30 (52691360893) completed successfully. Add explicit restore as new local
 
 ## 2026-12-31 — Cloud contract and anonymous security gate
 Build 31 queued at inspection; this commit supersedes it on main. Restrict list by authenticated ID, reject foreign rows before rendering, report uncertain server logout and avoid global logout. Add browser contract with intercepted API covering sign-in, refresh, backup without audio, local restoration, logout and two-account fixture rejection. This does not prove Supabase RLS. Add separate manually dispatched live read-only anonymous SELECT privilege test (limit=0; require PostgreSQL 42501). No production accounts or credentials created, no private records retrieved, no audio storage enabled. Owner must verify email confirmation redirect and authenticated cross-account RLS before enabling private audio backups. CI pending.
+
+
+## 2026-12-31 — Preserve previous session before microphone capture
+Build 32 (52847102113) passed all shipped speech and extraction gates; multilingual baseline skipped. Save the existing local session before requesting microphone access, so starting a new recording cannot discard unsaved prior audio or text. If persistence fails, do not start capture. This is a narrow data-loss correction, not interrupted-recording recovery. CI pending.
