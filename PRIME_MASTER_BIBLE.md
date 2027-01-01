@@ -112,3 +112,7 @@ Build 32 (52847102113) passed all shipped speech and extraction gates; multiling
 
 ## 2027-01-01 — Bound transcription resampling allocation
 Build 33 (52897162709) passed verify, Indic candidate, Indic WASM and deploy; multilingual baseline skipped. Enforce the existing five-minute worker limit before allocating the resampling context in the UI. This does not bound initial decode memory or implement recording recovery. CI pending; verify rejection of longer audio and existing short audio behavior.
+
+
+## 2027-01-01 — Local recording checkpoints
+Build 34 (53027771293) passed verify, Indic candidate, Indic WASM and deploy; multilingual baseline skipped. Persist cumulative recording snapshots under a unique session ID on each nonempty MediaRecorder chunk; finalize using the same ID after queued writes. Existing sessions and database schema are retained. This is an initial recovery implementation; cumulative snapshots can increase storage/write pressure and incomplete containers may not decode. Browser interruption, long-recording memory and offline validation remain required. CI pending.
